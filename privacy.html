@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>tripd privacy policy</title>
 <style>body{font:16px/1.55 system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:1rem;color:#1a1a1a;background:#fff}h1{font-size:1.6rem}h2{font-size:1.2rem;margin-top:2rem}a{color:#0b57d0}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{border:1px solid #ccc;padding:.4rem;text-align:left;vertical-align:top}.wrap{overflow-x:auto}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#8ab4f8}th,td{border-color:#444}}</style></head><body>
 <h1>tripd privacy policy</h1>
-<p>Last updated: 2026-10-23</p>
+<p>Last updated: 2026-12-03</p>
 
 <h2>Who we are</h2>
 <p>tripd is an Android trip planner for groups, developed by Roman Kredentser. Contact: <a href="mailto:shareed2k@gmail.com">shareed2k@gmail.com</a>.</p>
@@ -17,6 +17,7 @@
 
 <h2>Your trip data</h2>
 <p>Trips, stops, items, bookings, checklists, expenses, people, guides and photos (trip covers and item photos) are stored on a tripd host running on your phone or on a trip member's phone. Phones of members sync with that host. The data never goes to the developer. A tripd identity lives in a host on your own phone or a friend's phone, together with its recovery key; the developer has no account for you and cannot see, recover or delete one.</p>
+<p>When you allow it, tripd reads the events that Gmail added to the calendar on your phone (flights, hotels, tables) and offers them as bookings to add. Nothing from your calendar leaves the phone until you add a booking to a trip, open the Inbox in a signed-in browser, or send it to a webhook you set up.</p>
 
 <h2>Third parties and what they receive</h2>
 <div class="wrap"><table>
@@ -34,6 +35,14 @@
 <tr><td>OpenFreeMap</td><td>Map view (the tiles you look at)</td><td>Maps</td></tr>
 <tr><td>Hugging Face</td><td>A download request for the on-phone model file; no trip data</td><td>Only when you enable the on-phone model</td></tr>
 <tr><td>An S3 address you set</td><td>The whole host backup: trips, photos, accounts and the host's TLS key</td><td>Only when you choose S3 for backups (Settings, Backups)</td></tr>
+<tr><td>Your mail server (IMAP)</td><td>Your email address and password (or app password) to sign in, over TLS. The host on your phone reads booking emails; they stay on your phone</td><td>Only when you set up Mail (Settings, Mail)</td></tr>
+<tr><td>Google Drive (your own)</td><td>The whole host backup, the same as for S3. tripd sees only the files it created (<code>drive.file</code>)</td><td>Only when you turn on Drive backup (Settings, Backups)</td></tr>
+<tr><td>Google (maps.app.goo.gl)</td><td>A Google Maps link you share to tripd or paste, to read the place's name</td><td>Only when you share or paste such a link</td></tr>
+<tr><td>Frankfurter (api.frankfurter.dev)</td><td>A request for current exchange rates; no trip data</td><td>When a payment's currency has no rate of its own</td></tr>
+<tr><td>Your own computer's browser (Computer access)</td><td>Your trips, the Inbox (calendar bookings and booking email subjects), and the phone's position for Nearby "Me", over HTTPS on your Wi-Fi. The browser loads map tiles from OpenFreeMap itself</td><td>Only when you turn on Computer access and sign the browser in by scanning its QR code; it turns off after 1 hour without use or when the phone leaves that Wi-Fi</td></tr>
+<tr><td>Your local Wi-Fi network (mDNS)</td><td>The name tripd.local and your phone's IP address</td><td>While Computer access is on</td></tr>
+<tr><td>An AI app on your computer (MCP), such as Claude Code or Claude Desktop</td><td>The trips its token can read, and the changes and new trips it makes. That app may send what it reads to its own AI provider under its own privacy policy</td><td>Only when you turn on MCP and Computer access and give the app a token you made</td></tr>
+<tr><td>Your webhook URLs</td><td>The events you tick: trip titles, item names, times, amounts, places, checklist lines, people's names, account ids, new bookings, weather alerts and security events</td><td>Only for the webhook addresses you add (Settings, Webhooks)</td></tr>
 <tr><td>Your local Wi-Fi network (NSD)</td><td>Your name and the host's server ID, announced so members' phones find the host</td><td>While the host runs</td></tr>
 <tr><td>Google Forms (the developer's form)</td><td>An AI answer report you send, see below</td><td>Only when you send a report</td></tr>
 </table></div>
@@ -41,7 +50,7 @@
 <p>City suggestions use an offline GeoNames database bundled in the app and send nothing.</p>
 
 <h2>Your control</h2>
-<p>In Settings, Weather, Guides (including "Update guides automatically"), Holidays and Routes each have a switch and a note saying what is sent. Turn a switch off and that service is not contacted. AI, search and S3 work only when you enter your own provider, key or address. The map uses OpenFreeMap whenever you view it. You can also choose the on-phone model so AI data stays on the phone.</p>
+<p>In Settings, Weather, Guides (including "Update guides automatically"), Holidays and Routes each have a switch and a note saying what is sent. Turn a switch off and that service is not contacted. AI, search and S3 work only when you enter your own provider, key or address. Computer access, MCP, webhooks, Mail and Google Drive backup are off until you turn them on, and each can be turned off again. The map uses OpenFreeMap whenever you view it. You can also choose the on-phone model so AI data stays on the phone.</p>
 
 <h2>Reporting an AI answer</h2>
 <p>Every AI answer in Ask has a "Report" action. A report you send goes to the developer's Google Form over HTTPS. It contains the reason, your optional note, the AI provider and model name, the app version, and the reported answer's text (up to 2,000 characters) when "Include the answer" is ticked, which is the default. <strong>A report you send may include the reported answer, which can contain details of your trip</strong>, such as names, bookings, money or places. The sheet shows exactly what will be sent and you can untick the box. No other trip data, keys, user name, position or chat history is sent.</p>
@@ -51,7 +60,7 @@
 <ol>
 <li><strong>A trip you own.</strong> In tripd, open the trip, tap the three-dot menu at the top right, tap "Delete trip" and confirm. Its stops, plans, checklist, bookings, expenses, people and photos are deleted from your host for everyone in the trip, at once.</li>
 <li><strong>Everything tripd stores on your phone.</strong> Android Settings &gt; Apps &gt; tripd &gt; Storage &gt; Clear storage (or uninstall tripd). This deletes your identity, the trips your phone hosts, your settings and keys, and the chat history, at once. Trips hosted on a friend's phone stay there: ask the trip's owner to delete them.</li>
-<li><strong>Backups.</strong> Delete the zip files in Downloads/tripd on your phone, and in your own S3 bucket if you set one up. The developer has no copy.</li>
+<li><strong>Backups.</strong> Delete the zip files in Downloads/tripd on your phone, in your own S3 bucket if you set one up, and in the tripd folder of your Google Drive if Drive backup is on. The developer has no copy.</li>
 <li><strong>An AI answer report you sent.</strong> Email <a href="mailto:shareed2k@gmail.com">shareed2k@gmail.com</a> with the subject "Delete my tripd report" and the date you sent it (and your note, if you wrote one). The developer deletes the matching report within 30 days and replies when done.</li>
 </ol>
 <p>What is kept: nothing. Reports are kept only as long as needed to review the reported content, and are deleted on request as above. The developer keeps no trip data, names, positions or keys.</p>
