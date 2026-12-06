@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>tripd privacy policy</title>
 <style>body{font:16px/1.55 system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:1rem;color:#1a1a1a;background:#fff}h1{font-size:1.6rem}h2{font-size:1.2rem;margin-top:2rem}a{color:#0b57d0}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{border:1px solid #ccc;padding:.4rem;text-align:left;vertical-align:top}.wrap{overflow-x:auto}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#8ab4f8}th,td{border-color:#444}}</style></head><body>
 <h1>tripd privacy policy</h1>
-<p>Last updated: 2026-12-05</p>
+<p>Last updated: 2026-12-06</p>
 
 <h2>Who we are</h2>
 <p>tripd is an Android trip planner for groups, developed by Roman Kredentser. Contact: <a href="mailto:shareed2k@gmail.com">shareed2k@gmail.com</a>.</p>
@@ -39,11 +39,12 @@
 <tr><td>Google Drive (your own)</td><td>The whole host backup, the same as for S3. tripd sees only the files it created (<code>drive.file</code>)</td><td>Only when you turn on Drive backup (Settings, Backups)</td></tr>
 <tr><td>Google (maps.app.goo.gl)</td><td>A Google Maps link you share to tripd or paste, to read the place's name</td><td>Only when you share or paste such a link</td></tr>
 <tr><td>Frankfurter (api.frankfurter.dev)</td><td>A request for current exchange rates; no trip data</td><td>When a payment's currency has no rate of its own</td></tr>
-<tr><td>Your own computer's browser (Computer access)</td><td>Your trips, the Inbox (calendar bookings and booking email subjects), and the phone's position for Nearby "Me", over HTTPS on your Wi-Fi. The browser loads map tiles from OpenFreeMap itself</td><td>Only when you turn on Computer access and sign the browser in by scanning its QR code; it turns off after 1 hour without use or when the phone leaves that Wi-Fi</td></tr>
+<tr><td>Your own computer's browser (Computer access)</td><td>Your trips, the Inbox (calendar bookings and booking email subjects), and the phone's position for Nearby "Me", over HTTPS on your Wi-Fi, or on the host's own network. The browser loads map tiles from OpenFreeMap itself</td><td>Only when you turn on Computer access and sign the browser in by scanning its QR code; it turns off after 1 hour without use or when the phone leaves that network</td></tr>
 <tr><td>Your local Wi-Fi network (mDNS)</td><td>The name tripd.local and your phone's IP address</td><td>While Computer access is on</td></tr>
 <tr><td>An AI app on your computer (MCP), such as Claude Code or Claude Desktop</td><td>The trips its token can read, and the changes and new trips it makes. That app may send what it reads to its own AI provider under its own privacy policy</td><td>Only when you turn on MCP and Computer access and give the app a token you made</td></tr>
 <tr><td>Your webhook URLs</td><td>The events you tick: trip titles, item names, times, amounts, places, checklist lines, people's names, account ids, new bookings, weather alerts and security events</td><td>Only for the webhook addresses you add (Settings, Webhooks)</td></tr>
-<tr><td>Your local Wi-Fi network (NSD)</td><td>Your name and the host's server ID, announced so members' phones find the host</td><td>While the host runs</td></tr>
+<tr><td>Your local Wi-Fi network (NSD)</td><td>Your name and the host's server ID, announced so members' phones find the host</td><td>While the host runs, except while Own network is on</td></tr>
+<tr><td>Own network (Wi-Fi Direct)</td><td>Nothing leaves the trip's phones: they connect directly to each other. The group name and password stay on the phones; guests get them only by scanning the host's on-screen QR</td><td>Only when you turn on Own network (Settings)</td></tr>
 <tr><td>Google Forms (the developer's form)</td><td>An AI answer report you send, see below</td><td>Only when you send a report</td></tr>
 </table></div>
 <p>Each of these services has its own privacy policy and sees your IP address like any web server. A link such as "Open in Google" in chat opens your browser at your request.</p>
