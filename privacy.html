@@ -34,9 +34,9 @@
 <tr><td>Google Calendar public holiday calendars, and Nager.Date</td><td>Countries</td><td>Holidays (Settings, Holidays)</td></tr>
 <tr><td>OpenFreeMap</td><td>Map view (the tiles you look at)</td><td>Maps</td></tr>
 <tr><td>Hugging Face</td><td>A download request for the on-phone model file; no trip data</td><td>Only when you enable the on-phone model</td></tr>
-<tr><td>An S3 address you set</td><td>The whole host backup: trips, photos, accounts and the host's TLS key</td><td>Only when you choose S3 for backups (Settings, Backups)</td></tr>
+<tr><td>An S3 address you set</td><td>The whole host backup: trips, photos, accounts and the host's TLS key, locked with your recovery key</td><td>Only when you choose S3 for backups (Settings, Backups)</td></tr>
 <tr><td>Your mail server (IMAP)</td><td>Your email address and password (or app password) to sign in, over TLS. The host on your phone reads booking emails; they stay on your phone</td><td>Only when you set up Mail (Settings, Mail)</td></tr>
-<tr><td>Google Drive (your own)</td><td>The whole host backup, the same as for S3. tripd sees only the files it created (<code>drive.file</code>)</td><td>Only when you turn on Drive backup (Settings, Backups)</td></tr>
+<tr><td>Google Drive (your own)</td><td>The whole host backup, the same as for S3, locked with your recovery key. tripd sees only the files it created (<code>drive.file</code>)</td><td>Only when you turn on Drive backup (Settings, Backups)</td></tr>
 <tr><td>Google (maps.app.goo.gl)</td><td>A Google Maps link you share to tripd or paste, to read the place's name</td><td>Only when you share or paste such a link</td></tr>
 <tr><td>Frankfurter (api.frankfurter.dev)</td><td>A request for current exchange rates; no trip data</td><td>When a payment's currency has no rate of its own</td></tr>
 <tr><td>Your own computer's browser (Computer access)</td><td>Your trips, the Inbox (calendar bookings and booking email subjects), and the phone's position for Nearby "Me", over HTTPS on your Wi-Fi, or on the host's own network. The browser loads map tiles from OpenFreeMap itself</td><td>Only when you turn on Computer access and sign the browser in by scanning its QR code; it turns off after 1 hour without use or when the phone leaves that network</td></tr>
@@ -61,7 +61,7 @@
 <ol>
 <li><strong>A trip you own.</strong> In tripd, open the trip, tap the three-dot menu at the top right, tap "Delete trip" and confirm. Its stops, plans, checklist, bookings, expenses, people and photos are deleted from your host for everyone in the trip, at once.</li>
 <li><strong>Everything tripd stores on your phone.</strong> Android Settings &gt; Apps &gt; tripd &gt; Storage &gt; Clear storage (or uninstall tripd). This deletes your identity, the trips your phone hosts, your settings and keys, and the chat history, at once. Trips hosted on a friend's phone stay there: ask the trip's owner to delete them.</li>
-<li><strong>Backups.</strong> Delete the zip files in Downloads/tripd on your phone, in your own S3 bucket if you set one up, and in the tripd folder of your Google Drive if Drive backup is on. The developer has no copy.</li>
+<li><strong>Backups.</strong> Delete the backup files (<code>.zip.enc</code>, and <code>.zip</code> from older versions) in Downloads/tripd on your phone, in your own S3 bucket if you set one up, and in the tripd folder of your Google Drive if Drive backup is on. The developer has no copy.</li>
 <li><strong>An AI answer report you sent.</strong> Email <a href="mailto:shareed2k@gmail.com">shareed2k@gmail.com</a> with the subject "Delete my tripd report" and the date you sent it (and your note, if you wrote one). The developer deletes the matching report within 30 days and replies when done.</li>
 </ol>
 <p>What is kept: nothing. Reports are kept only as long as needed to review the reported content, and are deleted on request as above. The developer keeps no trip data, names, positions or keys.</p>
