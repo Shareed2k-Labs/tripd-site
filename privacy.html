@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>tripd privacy policy</title>
 <style>body{font:16px/1.55 system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:1rem;color:#1a1a1a;background:#fff}h1{font-size:1.6rem}h2{font-size:1.2rem;margin-top:2rem}a{color:#0b57d0}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{border:1px solid #ccc;padding:.4rem;text-align:left;vertical-align:top}.wrap{overflow-x:auto}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#8ab4f8}th,td{border-color:#444}}</style></head><body>
 <h1>tripd privacy policy</h1>
-<p>Last updated: 2026-12-07</p>
+<p>Last updated: 2026-12-11</p>
 
 <h2>Who we are</h2>
 <p>tripd is an Android trip planner for groups, developed by Roman Kredentser. Contact: <a href="mailto:shareed2k@gmail.com">shareed2k@gmail.com</a>.</p>
@@ -22,15 +22,15 @@
 <h2>Third parties and what they receive</h2>
 <div class="wrap"><table>
 <tr><th>Service</th><th>What it receives</th><th>When</th></tr>
-<tr><td>Your chosen AI provider: Anthropic (Claude), Google (Gemini), OpenAI, or your own Ollama server</td><td>Chat messages, trip context, imported documents, guide page text, and your position when you turn on "Show where I am". You use your own key; the developer never sees it.</td><td>When you ask in chat, import a document, or a guide is read</td></tr>
+<tr><td>Your chosen AI provider: Anthropic (Claude), Google (Gemini), OpenAI, or your own Ollama server</td><td>Chat messages, trip context, imported documents, guide and event page text (with the city and the trip dates for events), and your position when you turn on "Show where I am". You use your own key; the developer never sees it.</td><td>When you ask in chat, import a document, or a guide or event page is read</td></tr>
 <tr><td>On-phone model</td><td>Nothing leaves the phone: the same data stays on the device.</td><td>When you pick the on-phone model</td></tr>
-<tr><td>Tavily</td><td>Search queries, using your own Tavily key</td><td>Chat web search and blog search; off without a key</td></tr>
+<tr><td>Tavily</td><td>Search queries, using your own Tavily key</td><td>Chat web search, blog search and event search; off without a key</td></tr>
 <tr><td>Open-Meteo</td><td>Trip locations and dates, and places you ask about</td><td>Weather (Settings, Weather)</td></tr>
 <tr><td>Wikivoyage</td><td>City names, fetched by the host</td><td>Guides (Settings, Guides)</td></tr>
-<tr><td>The site of a page</td><td>A request for the found or pasted page URL, made by the host</td><td>Guides</td></tr>
-<tr><td>Photon (photon.komoot.io)</td><td>Place names, an address you search in the point picker, and the points to search around: a trip place, the map's center in the point picker, or your position when "Show where I am" is on</td><td>Places, guides and the point picker</td></tr>
+<tr><td>The site of a page</td><td>A request for the found or pasted page URL, made by the host</td><td>Guides and events</td></tr>
+<tr><td>Photon (photon.komoot.io)</td><td>Place names, venue names of found events, an address you search in the point picker, and the points to search around: a trip place, the map's center in the point picker, or your position when "Show where I am" is on</td><td>Places, guides, events and the point picker</td></tr>
 <tr><td>Overpass, OpenStreetMap data: first overpass.private.coffee, then overpass-api.de</td><td>Place names and the points to search around: a trip place, or your position when "Show where I am" is on</td><td>Places and guides</td></tr>
-<tr><td>OSRM (FOSSGIS, routing.openstreetmap.de)</td><td>Stop points, and the points of a day's places and of the hotels it starts and ends at (foot, car and bike routes)</td><td>Routes (Settings, Routes)</td></tr>
+<tr><td>OSRM (FOSSGIS, routing.openstreetmap.de)</td><td>Stop points, and the points of a day's places and of the hotels it starts and ends at (foot, car and bike routes), and for a public transport connection you choose, or one tripd picks for a day set to Transit, the walks between those places and its stations. With "Use my location" for Leave now: your position and the next place's point</td><td>Routes (Settings, Routes); Leave now with "Use my location", only while tripd is open or when you tap "From me"</td></tr>
 <tr><td>Google Calendar public holiday calendars, and Nager.Date</td><td>Countries</td><td>Holidays (Settings, Holidays)</td></tr>
 <tr><td>OpenFreeMap</td><td>Map view (the tiles you look at)</td><td>Maps</td></tr>
 <tr><td>Hugging Face</td><td>A download request for the on-phone model file; no trip data</td><td>Only when you enable the on-phone model</td></tr>
@@ -39,6 +39,8 @@
 <tr><td>Google Drive (your own)</td><td>The whole host backup, the same as for S3, locked with your recovery key. tripd sees only the files it created (<code>drive.file</code>)</td><td>Only when you turn on Drive backup (Settings, Backups)</td></tr>
 <tr><td>Google (maps.app.goo.gl)</td><td>A Google Maps link you share to tripd or paste, to read the place's name</td><td>Only when you share or paste such a link</td></tr>
 <tr><td>Frankfurter (api.frankfurter.dev)</td><td>A request for current exchange rates; no trip data</td><td>When a payment's currency has no rate of its own</td></tr>
+<tr><td>Mobility Database (files.mobilitydatabase.org)</td><td>A request for its public catalog of transit schedules, and for its mirrored copy of a schedule file when the operator's own address is not encrypted (https) or does not answer; no trip data</td><td>Public transport: when you open "Offline transit" for a trip (the catalog is refreshed at most once a week) and when you download schedules</td></tr>
+<tr><td>Public transport operators (the schedules you pick, such as CP or Metro de Lisboa)</td><td>Requests for their schedule files and, with "Live delays" on, for their live delay feeds. No trip data, places or times: your trip's journeys are planned on your phone</td><td>When you download schedules; live feeds at most once a minute, only while tripd is open and a ride of the day leaves within the hour, you look at "Where is my train", or you search a connection for today</td></tr>
 <tr><td>Your own computer's browser (Computer access)</td><td>Your trips, the Inbox (calendar bookings and booking email subjects), and the phone's position for Nearby "Me", over HTTPS on your Wi-Fi, or on the host's own network. The browser loads map tiles from OpenFreeMap itself</td><td>Only when you turn on Computer access and sign the browser in by scanning its QR code; it turns off after 1 hour without use or when the phone leaves that network</td></tr>
 <tr><td>Your local Wi-Fi network (mDNS)</td><td>The name tripd.local and your phone's IP address</td><td>While Computer access is on</td></tr>
 <tr><td>An AI app on your computer (MCP), such as Claude Code or Claude Desktop</td><td>The trips its token can read, and the changes and new trips it makes. That app may send what it reads to its own AI provider under its own privacy policy</td><td>Only when you turn on MCP and Computer access and give the app a token you made</td></tr>
@@ -49,9 +51,11 @@
 </table></div>
 <p>Each of these services has its own privacy policy and sees your IP address like any web server. A link such as "Open in Google" in chat opens your browser at your request.</p>
 <p>City suggestions use an offline GeoNames database bundled in the app and send nothing.</p>
+<h3>Public transport schedules</h3>
+<p>For public transport, tripd downloads the timetables of the operators you pick for a trip and plans your journeys on the phone, also offline. Connections, "Where is my train" and live delays are worked out on your phone, and no trip, time or position is sent to the operators or the Mobility Database. Only the walks to and from the stations of a connection you choose, or one tripd picks for a day set to Transit, are measured by OSRM, like other routes, when Routes is on. "How do I get there from here" and "Stops nearby" use your position only on your phone. The operators and the Mobility Database see only which schedule files and live feeds your phone requests (and your IP address), which can tell them the region you travel in. Downloaded schedules stay on your phone until you delete them on the trip's "Offline transit" screen.</p>
 
 <h2>Your control</h2>
-<p>In Settings, Weather, Guides (including "Update guides automatically"), Holidays and Routes each have a switch and a note saying what is sent. Turn a switch off and that service is not contacted. AI, search and S3 work only when you enter your own provider, key or address. Computer access, MCP, webhooks, Mail and Google Drive backup are off until you turn them on, and each can be turned off again. The map uses OpenFreeMap whenever you view it. You can also choose the on-phone model so AI data stays on the phone.</p>
+<p>In Settings, Weather, Guides (including "Update guides automatically"), Events, Holidays and Routes each have a switch and a note saying what is sent. Turn a switch off and that service is not contacted. AI, search and S3 work only when you enter your own provider, key or address. Computer access, MCP, webhooks, Mail and Google Drive backup are off until you turn them on, and each can be turned off again. Public transport schedules are downloaded only when you tap Download for a trip, and each trip has its own "Live delays" switch. The map uses OpenFreeMap whenever you view it. You can also choose the on-phone model so AI data stays on the phone.</p>
 
 <h2>Reporting an AI answer</h2>
 <p>Every AI answer in Ask has a "Report" action. A report you send goes to the developer's Google Form over HTTPS. It contains the reason, your optional note, the AI provider and model name, the app version, and the reported answer's text (up to 2,000 characters) when "Include the answer" is ticked, which is the default. <strong>A report you send may include the reported answer, which can contain details of your trip</strong>, such as names, bookings, money or places. The sheet shows exactly what will be sent and you can untick the box. No other trip data, keys, user name, position or chat history is sent.</p>
